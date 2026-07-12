@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>UIS 開幕日｜Open House</title>
 
+<!-- ===== 防止瀏覽器快取舊版（重要） ===== -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
 <!-- ===== 分享預覽 OG（換圖只改這一行） ===== -->
 <meta property="og:image" content="https://i.postimg.cc/tgZfCz1k/White-Beige-Lace-Elegant-Nikah-Wedding-Invitation.jpg">
 <meta property="og:title" content="UIS 開幕日｜Open House">
@@ -216,6 +221,14 @@ img{max-width:100%;display:block;}
 .submit:active{transform:scale(.985);}
 .submit:disabled{opacity:.5;cursor:default;}
 .deadline{text-align:center;font-size:.78rem;letter-spacing:.12em;color:var(--ink-soft);margin-top:18px;}
+.fail{
+  display:none;text-align:center;
+  font-size:.85rem;line-height:1.9;color:#b5766a;
+  background:rgba(201,139,124,.08);
+  border:1px solid rgba(201,139,124,.3);
+  border-radius:12px;padding:14px 16px;margin-top:16px;
+}
+.fail.show{display:block;}
 
 /* 感謝畫面 */
 .thanks{display:none;text-align:center;padding:16px 0;}
@@ -325,7 +338,7 @@ img{max-width:100%;display:block;}
     </div>
     <div class="free">自由參加</div>
     <p>14:30 活動結束後，我們會分享 UIS 的品牌故事、新美業趨勢，以及我一路走來的創業歷程，為什麼會選擇投入開店以及這一路好玩的故事。</p>
-    <p>如果你對品牌經營、新美業趨勢、創業故事，或未來合作感興趣，歡迎留下來，一起輕鬆聊聊。</p>
+    <p>如果你對創業投資、經營品牌、新美業發展或未來合作感興趣，歡迎留下來，一起輕鬆聊聊。</p>
   </section>
 
   <section class="block rise">
@@ -424,11 +437,15 @@ img{max-width:100%;display:block;}
       </div>
 
       <button class="submit" id="btn">確認送出 RSVP</button>
+      <div class="fail" id="fail">
+        送出沒有成功，可能是網路不穩或瀏覽器阻擋。<br>
+        請重新整理頁面後再試一次，或直接私訊 Carina。
+      </div>
       <div class="deadline">回函截止　2026 / 07 / 20</div>
     </div>
 
     <div class="thanks" id="thanks">
-      <div class="t">CONFIRMED　<span class="zh">回覆已收到</span></div>
+      <div class="t">CONFIRMED　．　<span class="zh">回覆已收到</span></div>
       <div class="m">我們開幕日見🫶🏻</div>
       <div class="tbar"></div>
       <p class="s">您的出席意願已確認，期待開幕日與您相見～ 當天的禮品與茶點都是特別訂製的，如果真的臨時有事無法出席，請務必提前告知我們唷🤎</p>
@@ -441,7 +458,7 @@ img{max-width:100%;display:block;}
   </footer>
 </main>
 
-<iframe name="sink" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
+<iframe name="sink" id="sink" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
 <form id="ghost" action="https://docs.google.com/forms/d/e/1FAIpQLScRySGo4eMoHC91pCkWtTn1ekF8RykoNPRlW8iwQs5oVUmXng/formResponse" method="POST" target="sink" style="display:none">
   <input type="hidden" name="entry.354360607"  id="g-name">
   <input type="hidden" name="entry.414226854"  id="g-nick">
@@ -488,7 +505,9 @@ att.addEventListener('change',()=>{
   $('f-att').classList.remove('err');
 });
 
-const btn=$('btn'); let sent=false;
+const btn=$('btn'), sink=$('sink'), failBox=$('fail');
+let sent=false, waiting=false, guard=null;
+
 function fail(id){ const f=$(id); f.classList.add('err'); f.scrollIntoView({behavior:'smooth',block:'center'}); return false; }
 function check(){
   ['f-name','f-nick','f-att'].forEach(id=>$(id).classList.remove('err'));
@@ -497,9 +516,41 @@ function check(){
   if(!att.value) return fail('f-att');
   return true;
 }
+
+/* 送出失敗：解鎖按鈕，讓賓客可以重試 */
+function showFail(){
+  waiting=false; sent=false;
+  clearTimeout(guard);
+  btn.disabled=false;
+  btn.textContent='確認送出 RSVP';
+  failBox.classList.add('show');
+  failBox.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* 送出成功：iframe 真的回報載入完成才顯示感謝畫面 */
+function showThanks(){
+  waiting=false;
+  clearTimeout(guard);
+  $('formBox').classList.add('out');
+  setTimeout(()=>{
+    $('formBox').style.display='none';
+    $('thanks').classList.add('show');
+    $('thanks').scrollIntoView({behavior:'smooth',block:'center'});
+  },600);
+}
+
+/* 關鍵：只在 iframe 實際完成載入時才判定成功 */
+sink.addEventListener('load',()=>{
+  if(!waiting) return;          // 忽略初始的空白載入
+  setTimeout(showThanks,900);   // 留一點時間讓 loading 動畫走完
+});
+
 btn.addEventListener('click',()=>{
   if(sent || !check()) return;
-  sent=true; btn.disabled=true; btn.textContent='送出中⋯';
+  sent=true; waiting=true;
+  failBox.classList.remove('show');
+  btn.disabled=true; btn.textContent='送出中⋯';
+
   $('g-name').value=$('i-name').value.trim();
   $('g-nick').value=$('i-nick').value.trim();
   $('g-en').value=$('i-en').value.trim();
@@ -508,15 +559,11 @@ btn.addEventListener('click',()=>{
   $('g-guests').value=$('i-guests').value;
   $('g-salon').value=$('i-salon').value;
   $('g-msg').value=$('i-msg').value.trim();
+
   $('ghost').submit();
-  setTimeout(()=>{
-    $('formBox').classList.add('out');
-    setTimeout(()=>{
-      $('formBox').style.display='none';
-      $('thanks').classList.add('show');
-      $('thanks').scrollIntoView({behavior:'smooth',block:'center'});
-    },600);
-  },1500);
+
+  /* 12 秒內 iframe 沒有回應 → 判定失敗，請賓客重試 */
+  guard = setTimeout(()=>{ if(waiting) showFail(); },12000);
 });
 
 const io=new IntersectionObserver(es=>{
