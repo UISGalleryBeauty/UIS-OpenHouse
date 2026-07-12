@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>UIS 開幕日｜Open House</title>
+
+<!-- ===== 分享預覽 OG（換圖只改這一行） ===== -->
+<meta property="og:image" content="https://i.postimg.cc/tgZfCz1k/White-Beige-Lace-Elegant-Nikah-Wedding-Invitation.jpg">
+<meta property="og:title" content="UIS 開幕日｜Open House">
+<meta property="og:description" content="世界很大，而我們能相遇，很剛好。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="世界很大，而我們能相遇，很剛好。誠摯邀請你參與 UIS 開幕日｜Open House。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23faf7f2'/><text y='.9em' x='50%' text-anchor='middle' font-size='58' font-family='Georgia,serif' fill='%23d4a373'>U</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Serif+TC:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --clay:#d4a373;
+  --sage:#8da399;
+  --paper:#f7f3ec;
+  --ink:#4a453f;
+  --ink-soft:#8a827a;
+  --line:rgba(74,69,63,.13);
+  --card:#fffdfa;
+  --shadow:0 20px 46px -26px rgba(74,69,63,.30);
+  --nav-h:58px;
+  --en:'Cormorant Garamond',serif;
+  --tc:'Noto Serif TC',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--tc);font-weight:300;
+  line-height:1.95;letter-spacing:.04em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+p,li,h1,h2,h3,label,span,div{word-break:keep-all;overflow-wrap:break-word;}
+h1,h2,h3{text-wrap:balance;font-weight:400;line-height:1.5;}
+p{text-wrap:pretty;}
+.keep{word-break:keep-all;display:inline-block;}
+img{max-width:100%;display:block;}
+::selection{background:rgba(212,163,115,.25);}
+
+/* ===== 導覽列 ===== */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,30px);
+  background:rgba(247,243,236,.66);
+  backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border-bottom:1px solid rgba(74,69,63,.08);
+  padding-inline:14px;
+}
+.nav a{
+  text-decoration:none;font-size:.8rem;letter-spacing:.1em;color:var(--ink-soft);
+  min-height:44px;display:flex;align-items:center;transition:color .3s;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--clay);}
+
+/* ===== 版面：每個區塊都是一張獨立的卡 ===== */
+.page{
+  width:100%;max-width:540px;margin-inline:auto;
+  padding:calc(var(--nav-h) + 44px) clamp(16px,4.5vw,24px) 0;
+}
+.block{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  padding:clamp(30px,7vw,42px) clamp(22px,5.5vw,32px);
+  margin-bottom:clamp(26px,6vw,34px);
+}
+.block.hero{padding:0;overflow:hidden;}
+
+/* 區塊標題（中英並列） */
+.head{text-align:center;margin-bottom:clamp(28px,6vw,36px);}
+.head .zh{font-size:clamp(1.15rem,4.6vw,1.35rem);letter-spacing:.22em;text-indent:.22em;}
+.head .en{
+  display:block;font-family:var(--en);
+  font-size:.68rem;letter-spacing:.36em;text-indent:.36em;
+  text-transform:uppercase;color:var(--clay);margin-top:9px;
+}
+.head .bar{width:26px;height:1px;background:var(--line);margin:16px auto 0;}
+
+/* ===== 封面 ===== */
+.cover{width:100%;height:auto;}
+.hero-txt{padding:clamp(30px,7vw,40px) clamp(22px,5.5vw,30px) clamp(34px,8vw,44px);text-align:center;}
+.hero-txt h1{
+  font-size:clamp(1.05rem,4.55vw,1.5rem);
+  letter-spacing:.06em;line-height:1.4;
+}
+.hero-txt .hr{width:32px;height:1px;background:var(--clay);margin:22px auto;}
+.hero-txt .slogan{font-size:1rem;line-height:2.2;}
+.hero-txt .date{
+  font-family:var(--en);font-size:.85rem;letter-spacing:.26em;text-indent:.26em;
+  color:var(--ink-soft);margin-top:24px;
+}
+
+/* ===== 倒數 ===== */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,2.2vw,11px);}
+.cell{
+  background:linear-gradient(160deg,#fff,rgba(255,255,255,.7));
+  border:1px solid rgba(74,69,63,.07);
+  border-radius:15px;
+  box-shadow:0 12px 26px -18px rgba(74,69,63,.35);
+  padding:clamp(15px,4vw,19px) 3px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.cell .n{
+  font-family:var(--en);font-size:clamp(1.6rem,7.2vw,2.3rem);
+  font-weight:300;line-height:1;font-variant-numeric:tabular-nums;
+}
+.cell .div{width:1px;height:13px;background:linear-gradient(transparent,var(--clay),transparent);margin:9px 0 7px;opacity:.7;}
+.cell .u{font-family:var(--en);font-size:.6rem;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:var(--ink-soft);}
+.done{text-align:center;font-size:1.3rem;letter-spacing:.2em;text-indent:.2em;color:var(--clay);padding:30px 0;}
+.cnote{text-align:center;font-size:.76rem;letter-spacing:.14em;color:var(--ink-soft);margin-top:22px;}
+
+/* ===== 引言 ===== */
+.words p{font-size:1rem;line-height:2.25;text-align:center;margin-bottom:1.75em;}
+.words p:last-child{margin-bottom:0;}
+.words .dash{color:var(--clay);letter-spacing:.4em;}
+
+/* ===== V-Card ===== */
+.vrow{display:flex;flex-direction:column;gap:5px;padding:18px 0;border-bottom:1px solid var(--line);}
+.vrow:first-of-type{padding-top:0;}
+.vrow:last-of-type{border-bottom:0;padding-bottom:0;}
+.vkey{font-family:var(--en);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--clay);}
+.vval{font-size:1.02rem;letter-spacing:.06em;}
+.vval .sub{display:block;font-size:.85rem;color:var(--ink-soft);margin-top:3px;}
+
+/* ===== 流程 ===== */
+.flow{list-style:none;}
+.flow li{display:grid;grid-template-columns:auto 1fr;gap:0 15px;padding:16px 0;border-bottom:1px solid var(--line);}
+.flow li:first-child{padding-top:0;}
+.flow li:last-child{border-bottom:0;padding-bottom:0;}
+.flow .t{font-family:var(--en);font-size:.86rem;letter-spacing:.05em;color:var(--clay);padding-top:.3em;word-break:keep-all;}
+.flow .d{font-size:.98rem;letter-spacing:.05em;}
+.flow .d small{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:4px;letter-spacing:.07em;}
+
+/* ===== 私享會 ===== */
+.free{text-align:center;font-size:.75rem;letter-spacing:.2em;color:var(--sage);margin:-20px 0 28px;}
+.salon p{font-size:.97rem;line-height:2.15;margin-bottom:1.5em;}
+.salon p:last-child{margin-bottom:0;}
+
+/* ===== 交通 Accordion ===== */
+.acc-btn{
+  width:100%;min-height:56px;background:none;border:0;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 2px;cursor:pointer;font-family:inherit;color:var(--ink);
+  font-size:.97rem;letter-spacing:.1em;text-align:left;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.acc-btn .ic{position:relative;width:13px;height:13px;flex:0 0 13px;}
+.acc-btn .ic::before,.acc-btn .ic::after{content:'';position:absolute;background:var(--clay);transition:transform .35s,opacity .35s;}
+.acc-btn .ic::before{inset:6px 0 auto 0;height:1px;}
+.acc-btn .ic::after{inset:0 6px auto auto;width:1px;height:13px;}
+.acc-btn[aria-expanded="true"] .ic::after{transform:rotate(90deg);opacity:0;}
+.acc-panel{overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.4,0,.2,1);}
+.acc-inner{padding:26px 2px 6px;}
+.tblock{margin-bottom:26px;}
+.tblock:last-child{margin-bottom:0;}
+.tlabel{font-family:var(--en);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--clay);margin-bottom:8px;}
+.tblock p{font-size:.97rem;line-height:2;}
+.tblock .addr{color:var(--ink-soft);font-size:.92rem;}
+.maplink{
+  display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 20px;
+  border:1px solid var(--clay);border-radius:999px;color:var(--clay);
+  font-size:.82rem;letter-spacing:.12em;text-decoration:none;transition:background .3s,color .3s;
+}
+.maplink:hover,.maplink:focus-visible{background:var(--clay);color:#fff;}
+
+/* ===== 表單 ===== */
+.field{margin-bottom:26px;}
+.field label{display:block;font-size:.83rem;letter-spacing:.1em;margin-bottom:9px;}
+.field label .lb{font-family:var(--en);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);margin-left:8px;}
+.field label .req{color:var(--clay);margin-left:4px;}
+.field label .hint{display:block;font-size:.75rem;color:var(--ink-soft);letter-spacing:.04em;margin-top:4px;}
+.field input,.field select,.field textarea{
+  width:100%;min-height:52px;padding:14px 16px;
+  background:#faf7f2;border:1px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:1rem;font-weight:300;color:var(--ink);letter-spacing:.05em;
+  transition:border-color .3s,background .3s,box-shadow .3s;
+  -webkit-appearance:none;appearance:none;
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.9;}
+.field select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--clay) 50%),linear-gradient(135deg,var(--clay) 50%,transparent 50%);
+  background-position:calc(100% - 19px) 24px,calc(100% - 14px) 24px;
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;
+  padding-right:44px;cursor:pointer;
+}
+.field select:invalid{color:var(--ink-soft);}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--clay);background:#fff;box-shadow:0 0 0 3px rgba(212,163,115,.14);
+}
+.field.err input,.field.err select{border-color:#c98b7c;}
+.err-msg{display:none;font-size:.76rem;color:#b5766a;letter-spacing:.06em;margin-top:7px;}
+.field.err .err-msg{display:block;}
+.cond{overflow:hidden;max-height:0;opacity:0;margin-bottom:0;
+  transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s,margin .4s;}
+.cond.show{max-height:340px;opacity:1;margin-bottom:26px;}
+.submit{
+  width:100%;min-height:56px;margin-top:8px;
+  background:var(--clay);border:0;border-radius:999px;color:#fff;
+  font-family:var(--tc);font-size:.95rem;letter-spacing:.2em;text-indent:.2em;
+  cursor:pointer;transition:opacity .3s,transform .3s;
+}
+.submit:hover{opacity:.88;}
+.submit:active{transform:scale(.985);}
+.submit:disabled{opacity:.5;cursor:default;}
+.deadline{text-align:center;font-size:.78rem;letter-spacing:.12em;color:var(--ink-soft);margin-top:18px;}
+
+/* 感謝畫面 */
+.thanks{display:none;text-align:center;padding:16px 0;}
+.thanks.show{display:block;animation:fade .8s ease;}
+.thanks .t{font-family:var(--en);font-size:1.2rem;letter-spacing:.22em;color:var(--clay);}
+.thanks .t .zh{font-family:var(--tc);font-size:.95rem;letter-spacing:.14em;}
+.thanks .m{font-size:1.2rem;letter-spacing:.14em;margin-top:14px;}
+.thanks .tbar{width:1px;height:38px;background:var(--line);margin:26px auto;}
+.thanks .s{font-size:.9rem;line-height:2.2;color:var(--ink-soft);text-align:left;}
+#formBox{transition:opacity .6s;}
+#formBox.out{opacity:0;pointer-events:none;}
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+.foot{text-align:center;padding:14px 20px 56px;}
+.foot .n{font-family:var(--en);font-size:1.4rem;letter-spacing:.3em;text-indent:.3em;color:var(--clay);}
+.foot .z{font-size:.78rem;letter-spacing:.2em;color:var(--ink-soft);margin-top:6px;}
+
+.rise{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s;}
+.rise.in{opacity:1;transform:none;}
+*:focus-visible{outline:2px solid var(--clay);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .rise{opacity:1;transform:none;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#top">UIS 開幕日</a>
+  <a href="#schedule">活動流程</a>
+  <a href="#rsvp">出席回函</a>
+</nav>
+
+<main class="page" id="top">
+
+  <section class="block hero">
+    <img class="cover" src="https://i.postimg.cc/tgZfCz1k/White-Beige-Lace-Elegant-Nikah-Wedding-Invitation.jpg" alt="UIS 開幕日邀請卡">
+    <div class="hero-txt">
+      <h1>UIS 開幕日｜Open House</h1>
+      <div class="hr"></div>
+      <p class="slogan">世界很大，而我們能相遇，很剛好。<br>謝謝你，把這一天留給 UIS。</p>
+      <div class="date">2026 . 08 . 01　SAT　12:00</div>
+    </div>
+  </section>
+
+  <section class="block rise">
+    <div class="head">
+      <div class="zh">距離相見</div>
+      <span class="en">Counting Down</span>
+      <div class="bar"></div>
+    </div>
+    <div class="count" id="count">
+      <div class="cell"><span class="n" id="d">--</span><span class="div"></span><span class="u">Days</span></div>
+      <div class="cell"><span class="n" id="h">--</span><span class="div"></span><span class="u">Hours</span></div>
+      <div class="cell"><span class="n" id="m">--</span><span class="div"></span><span class="u">Mins</span></div>
+      <div class="cell"><span class="n" id="s">--</span><span class="div"></span><span class="u">Secs</span></div>
+    </div>
+    <div class="done" id="done" hidden>今天，我們見面。</div>
+    <div class="cnote" id="cnote">回函截止　2026 / 07 / 20</div>
+  </section>
+
+  <section class="block words rise">
+    <p>先有一間喜歡的店，<br>再慢慢遇見一群喜歡的人。</p>
+    <p>很開心，在 UIS 的第一天，<br>有你一起見證。</p>
+    <p>期待這一天，我們一起慶祝、聊天、拍照、<br>分享，一起為這個新的開始喝采。</p>
+    <p class="dash">－</p>
+    <p>誠摯邀請你參與<br>UIS 開幕日｜Open House。</p>
+    <p>走進 UIS，感受這個空間，<br>認識這個品牌，也一起分享這份喜悅。</p>
+    <p>當天準備了花藝佈置、精緻茶點、手作體驗、抽獎互動與精美小禮，以及品牌私享會，歡迎依照自己的步調，享受這個美好的午後。</p>
+    <p>如果願意，請填寫以下出席回函，<br>期待這一天，與你相見。</p>
+  </section>
+
+  <section class="block rise">
+    <div class="head">
+      <div class="zh">活動資訊</div>
+      <span class="en">Details</span>
+      <div class="bar"></div>
+    </div>
+    <div class="vrow"><div class="vkey">Date</div><div class="vval">2026 年 8 月 1 日<span class="sub">星期六</span></div></div>
+    <div class="vrow"><div class="vkey">Venue</div><div class="vval"><span class="keep">UIS 新北概念店</span></div></div>
+    <div class="vrow"><div class="vkey">Time</div><div class="vval">12:00 入場<span class="sub">12:30 活動開始</span></div></div>
+    <div class="vrow"><div class="vkey">Dress Code</div><div class="vval">淺色系</div></div>
+  </section>
+
+  <section class="block rise" id="schedule">
+    <div class="head">
+      <div class="zh">開幕日流程</div>
+      <span class="en">Schedule</span>
+      <div class="bar"></div>
+    </div>
+    <ul class="flow">
+      <li><span class="t">12:00–12:30</span><span class="d">迎賓</span></li>
+      <li><span class="t">12:30–13:00</span><span class="d">開幕儀式 Open House</span></li>
+      <li><span class="t">13:00–14:00</span><span class="d">精緻茶點 × 空間參觀 × 活動抽獎</span></li>
+      <li><span class="t">14:00–14:30</span><span class="d">午後交流</span></li>
+      <li><span class="t">14:30–17:00</span><span class="d">品牌私享會（自由參加）<small>新美業趨勢 × 品牌理念 × 創業分享</small></span></li>
+    </ul>
+  </section>
+
+  <section class="block salon rise">
+    <div class="head">
+      <div class="zh">品牌私享會</div>
+      <span class="en">Exclusive</span>
+      <div class="bar"></div>
+    </div>
+    <div class="free">自由參加</div>
+    <p>14:30 活動結束後，我們會分享 UIS 的品牌故事、新美業趨勢，以及我一路走來的創業歷程，為什麼會選擇投入開店以及這一路好玩的故事。</p>
+    <p>如果你對創業投資、經營品牌、新美業發展或未來合作感興趣，歡迎留下來，一起輕鬆聊聊。</p>
+  </section>
+
+  <section class="block rise">
+    <div class="head">
+      <div class="zh">交通指引</div>
+      <span class="en">Access</span>
+      <div class="bar"></div>
+    </div>
+    <button class="acc-btn" id="accBtn" aria-expanded="false" aria-controls="accPanel">
+      <span id="accTxt">展開交通方式與地圖</span>
+      <span class="ic" aria-hidden="true"></span>
+    </button>
+    <div class="acc-panel" id="accPanel" role="region">
+      <div class="acc-inner">
+        <div class="tblock">
+          <div class="tlabel">Address</div>
+          <p><span class="keep">UIS 有意思美學</span>｜<span class="keep">新北概念店</span></p>
+          <p class="addr"><span class="keep">新北市新莊區</span><span class="keep">中信街 176 號 R 樓</span></p>
+          <a class="maplink" href="https://maps.app.goo.gl/e3yg8ofaXATafeQRA?g_st=ic" target="_blank" rel="noopener">開啟地圖</a>
+        </div>
+        <div class="tblock">
+          <div class="tlabel">By Car</div>
+          <p><span class="keep">新莊中信一站停車場</span></p>
+          <a class="maplink" href="https://maps.app.goo.gl/piddLdNC81rECYoC7?g_st=ic" target="_blank" rel="noopener">停車場地圖</a>
+        </div>
+        <div class="tblock">
+          <div class="tlabel">Public Transit</div>
+          <p>MRT 🚇　<span class="keep">新莊副都心站</span>（<span class="keep">機場捷運</span>）</p>
+          <p>BUS 🚌　<span class="keep">捷運新莊副都心站</span>（<span class="keep">中央路</span>）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rise" id="rsvp">
+    <div class="head">
+      <div class="zh">出席回函</div>
+      <span class="en">R.S.V.P.</span>
+      <div class="bar"></div>
+    </div>
+
+    <div id="formBox">
+      <div class="field" id="f-name">
+        <label for="i-name">姓名<span class="lb">Name</span><span class="req">＊</span><span class="hint">您的全名</span></label>
+        <input type="text" id="i-name" autocomplete="name">
+        <div class="err-msg">請填寫您的姓名</div>
+      </div>
+
+      <div class="field" id="f-nick">
+        <label for="i-nick">稱呼<span class="lb">Nickname</span><span class="req">＊</span><span class="hint">怎麼稱呼您？（稱謂／暱稱）</span></label>
+        <input type="text" id="i-nick">
+        <div class="err-msg">請填寫您希望我們如何稱呼您</div>
+      </div>
+
+      <div class="field">
+        <label for="i-en">英文名<span class="lb">English Name</span><span class="hint">選填</span></label>
+        <input type="text" id="i-en">
+      </div>
+
+      <div class="field" id="f-att">
+        <label for="i-att">是否出席<span class="lb">Attendance</span><span class="req">＊</span><span class="hint">是否出席 UIS 開幕日｜Open House？</span></label>
+        <select id="i-att" required>
+          <option value="" disabled selected>請選擇</option>
+          <option value="我會出席">我會出席</option>
+          <option value="很可惜，這次無法參加">很可惜，這次無法參加</option>
+        </select>
+        <div class="err-msg">請選擇是否出席</div>
+      </div>
+
+      <div class="field cond" id="f-contact">
+        <label for="i-contact">聯絡方式<span class="lb">Contact</span><span class="hint">您的 Line ID／IG 帳號</span></label>
+        <input type="text" id="i-contact">
+      </div>
+
+      <div class="field cond" id="f-guests">
+        <label for="i-guests">出席人數<span class="lb">Guests</span><span class="hint">含您本人</span></label>
+        <select id="i-guests">
+          <option value="" disabled selected>請選擇</option>
+          <option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4">4</option>
+        </select>
+      </div>
+
+      <div class="field cond" id="f-salon">
+        <label for="i-salon">是否留下參與品牌私享會？<span class="hint">（自由參加）</span></label>
+        <select id="i-salon">
+          <option value="" disabled selected>請選擇</option>
+          <option value="我會留下參與品牌私享會">我會留下參與品牌私享會</option>
+          <option value="我參加開幕活動即可">我參加開幕活動即可</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="i-msg">給我的話<span class="lb">Message</span><span class="hint">有什麼話想跟我說嗎？（選填）</span></label>
+        <textarea id="i-msg"></textarea>
+      </div>
+
+      <button class="submit" id="btn">確認送出 RSVP</button>
+      <div class="deadline">回函截止　2026 / 07 / 20</div>
+    </div>
+
+    <div class="thanks" id="thanks">
+      <div class="t">CONFIRMED　．　<span class="zh">回覆已收到</span></div>
+      <div class="m">我們開幕日見🫶🏻</div>
+      <div class="tbar"></div>
+      <p class="s">您的出席意願已確認，期待開幕日與您相見～ 當天的禮品與茶點都是特別訂製的，如果真的臨時有事無法出席，請務必提前告知我們唷🤎</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="n">UIS</div>
+    <div class="z">有意思美學</div>
+  </footer>
+</main>
+
+<iframe name="sink" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
+<form id="ghost" action="https://docs.google.com/forms/d/e/1FAIpQLScRySGo4eMoHC91pCkWtTn1ekF8RykoNPRlW8iwQs5oVUmXng/formResponse" method="POST" target="sink" style="display:none">
+  <input type="hidden" name="entry.354360607"  id="g-name">
+  <input type="hidden" name="entry.414226854"  id="g-nick">
+  <input type="hidden" name="entry.1218557052" id="g-en">
+  <input type="hidden" name="entry.53062757"   id="g-att">
+  <input type="hidden" name="entry.40771385"   id="g-contact">
+  <input type="hidden" name="entry.532759040"  id="g-guests">
+  <input type="hidden" name="entry.325283529"  id="g-salon">
+  <input type="hidden" name="entry.1613399152" id="g-msg">
+</form>
+
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,'0');
+
+const TARGET = new Date('2026-08-01T12:00:00+08:00').getTime();
+function tick(){
+  const gap = TARGET - Date.now();
+  if(gap <= 0){
+    $('count').hidden = true; $('cnote').hidden = true; $('done').hidden = false;
+    clearInterval(timer); return;
+  }
+  $('d').textContent = pad(Math.floor(gap/86400000));
+  $('h').textContent = pad(Math.floor(gap/3600000)%24);
+  $('m').textContent = pad(Math.floor(gap/60000)%60);
+  $('s').textContent = pad(Math.floor(gap/1000)%60);
+}
+tick(); const timer = setInterval(tick,1000);
+
+const accBtn=$('accBtn'), accPanel=$('accPanel'), accTxt=$('accTxt');
+accBtn.addEventListener('click',()=>{
+  const open = accBtn.getAttribute('aria-expanded')==='true';
+  accBtn.setAttribute('aria-expanded', String(!open));
+  accPanel.style.maxHeight = open ? '0px' : accPanel.scrollHeight+'px';
+  accTxt.textContent = open ? '展開交通方式與地圖' : '收合';
+});
+
+const att=$('i-att');
+const conds=['f-contact','f-guests','f-salon'].map($);
+att.addEventListener('change',()=>{
+  const going = att.value==='我會出席';
+  conds.forEach(el=>el.classList.toggle('show',going));
+  if(!going){ $('i-contact').value=''; $('i-guests').selectedIndex=0; $('i-salon').selectedIndex=0; }
+  $('f-att').classList.remove('err');
+});
+
+const btn=$('btn'); let sent=false;
+function fail(id){ const f=$(id); f.classList.add('err'); f.scrollIntoView({behavior:'smooth',block:'center'}); return false; }
+function check(){
+  ['f-name','f-nick','f-att'].forEach(id=>$(id).classList.remove('err'));
+  if(!$('i-name').value.trim()) return fail('f-name');
+  if(!$('i-nick').value.trim()) return fail('f-nick');
+  if(!att.value) return fail('f-att');
+  return true;
+}
+btn.addEventListener('click',()=>{
+  if(sent || !check()) return;
+  sent=true; btn.disabled=true; btn.textContent='送出中⋯';
+  $('g-name').value=$('i-name').value.trim();
+  $('g-nick').value=$('i-nick').value.trim();
+  $('g-en').value=$('i-en').value.trim();
+  $('g-att').value=att.value;
+  $('g-contact').value=$('i-contact').value.trim();
+  $('g-guests').value=$('i-guests').value;
+  $('g-salon').value=$('i-salon').value;
+  $('g-msg').value=$('i-msg').value.trim();
+  $('ghost').submit();
+  setTimeout(()=>{
+    $('formBox').classList.add('out');
+    setTimeout(()=>{
+      $('formBox').style.display='none';
+      $('thanks').classList.add('show');
+      $('thanks').scrollIntoView({behavior:'smooth',block:'center'});
+    },600);
+  },1500);
+});
+
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{threshold:.1});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
